@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือแปลไทย 7 Wonders Duel</title>
+    <style>
+        /* Base Styles (Desktop/Tablet) */
+        body { font-family: "Sarabun", sans-serif; background-color: #f4f1ea; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-radius: 8px; }
+        h1 { text-align: center; color: #b85c00; border-bottom: 2px solid #b85c00; padding-bottom: 10px; }
+        h2 { color: #2c3e50; border-left: 5px solid #d35400; padding-left: 10px; margin-top: 40px; background-color: #ecf0f1; padding: 10px; }
+        h3 { color: #c0392b; margin-top: 20px; }
+        .item-box { display: flex; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .item-img { flex: 0 0 120px; margin-right: 20px; display: flex; align-items: center; justify-content: center; background: #ddd; height: 120px; border-radius: 8px; overflow: hidden; color: #666; font-size: 12px; text-align: center; border: 2px dashed #bbb; }
+        .item-img img { width: 100%; height: auto; display: block; }
+        .item-content { flex: 1; }
+        .note { font-style: italic; color: #7f8c8d; font-size: 0.9em; margin-top: 5px; }
+        .highlight { font-weight: bold; color: #e67e22; }
+        .guild-card { border: 2px solid #8e44ad; padding: 15px; border-radius: 8px; margin-bottom: 15px; background-color: #fbf6ff; }
+        .wonder-card { border: 2px solid #f39c12; padding: 15px; border-radius: 8px; margin-bottom: 15px; background-color: #fffaf0; }
+        
+        /* แถบแจ้งเตือน */
+        .alert { background-color: #fff3cd; color: #856404; padding: 15px; border: 1px solid #ffeeba; border-radius: 5px; margin-bottom: 20px; }
+        ul { margin: 5px 0 10px 20px; padding: 0; }
+        li { margin-bottom: 5px; }
+
+        /* ===================================== */
+        /* RESPONSIVE DESIGN (Mobile View)       */
+        /* ===================================== */
+        @media (max-width: 600px) {
+            body { 
+                padding: 10px; 
+                font-size: 16px; 
+            }
+            .container { 
+                padding: 15px; 
+            }
+            h1 { 
+                font-size: 24px; 
+            }
+            h2 { 
+                font-size: 20px; 
+                margin-top: 30px; 
+            }
+
+            /* ปรับให้รูปภาพอยู่ด้านบนเนื้อหาเมื่ออยู่บนมือถือ */
+            .item-box {
+                flex-direction: column; /* เปลี่ยนจากแนวนอนเป็นแนวตั้ง */
+                align-items: center; /* จัดให้อยู่ตรงกลาง */
+            }
+            
+            .item-img {
+                flex: none; /* ยกเลิกความกว้างคงที่ */
+                width: 90%; /* ให้รูปภาพกว้างขึ้นบนมือถือ */
+                max-width: 200px; /* จำกัดขนาดสูงสุดของรูปภาพ */
+                height: auto; /* ให้ความสูงปรับตามขนาดรูป */
+                padding: 10px;
+                margin-right: 0; /* ลบ margin ขวาเดิม */
+                margin-bottom: 15px; /* เพิ่มระยะห่างด้านล่างรูป */
+                min-height: 100px; /* ปรับให้กรอบดูดีขึ้น */
+            }
+            .item-img img {
+                max-width: 100%;
+                height: auto;
+            }
+            
+            .item-content {
+                width: 100%;
+                text-align: left; /* ให้ข้อความชิดซ้ายอ่านง่ายกว่า */
+            }
+            .note {
+                font-size: 0.85em;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <h1>7 Wonders Duel - คู่มือแปลภาษาไทย</h1>
+
+    <h2>โทเคน (Tokens)</h2>
+    <p>อธิบายความสามารถของโทเคนต่างๆ ในเกม</p>
+
+    <h3>โทเคนการทหาร (Military Token)</h3>
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/token_looting.png" alt="รูปโทเคน Looting" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>token_looting.png)'">
+        </div>
+        <div class="item-content">
+            <strong>การปล้นสะดม (Looting)</strong><br>
+            คู่ต่อสู้ของคุณต้องเสียเงิน 2 หรือ 5 เหรียญ (ตามตัวเลขบนโทเคน) คืนสู่ธนาคาร จากนั้นนำโทเคนนี้ออกจากเกม<br>
+            <div class="note">*ถ้าคู่ต่อสู้มีเงินไม่พอ ให้จ่ายเท่าที่มีจนหมดตัว</div>
+        </div>
+    </div>
+
+    <h3>โทเคนความก้าวหน้า (Progress Tokens)</h3>
+    
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/progress_agriculture.png" alt="Agriculture" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>progress_agriculture.png)'">
+        </div>
+        <div class="item-content">
+            <strong>เกษตรกรรม (Agriculture)</strong><br>
+            รับเงิน 6 เหรียญจากธนาคารทันที และเมื่อจบเกมโทเคนนี้มีค่า 4 คะแนนชัยชนะ
+        </div>
+    </div>
+
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/progress_architecture.png" alt="Architecture" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>progress_architecture.png)'">
+        </div>
+        <div class="item-content">
+            <strong>สถาปัตยกรรม (Architecture)</strong><br>
+            สิ่งมหัศจรรย์ (Wonders) ทุกแห่งที่คุณสร้างต่อจากนี้ ใช้ทรัพยากรในการสร้างน้อยลง 2 หน่วย (คุณเลือกชนิดทรัพยากรที่จะลดได้เอง)
+        </div>
+    </div>
+
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/progress_economy.png" alt="Economy" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>progress_economy.png)'">
+        </div>
+        <div class="item-content">
+            <strong>เศรษฐศาสตร์ (Economy)</strong><br>
+            คุณจะได้รับเงินที่คู่ต่อสู้จ่ายเข้าธนาคารเมื่อเขาทำการ "ซื้อขายทรัพยากร" แทนธนาคาร<br>
+            <div class="note">*ได้เฉพาะเงินค่าซื้อของ ไม่รวมเงินที่เป็นค่าก่อสร้างการ์ด</div>
+        </div>
+    </div>
+
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/progress_law.png" alt="Law" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>progress_law.png)'">
+        </div>
+        <div class="item-content">
+            <strong>กฎหมาย (Law)</strong><br>
+            นับเป็นสัญลักษณ์วิทยาศาสตร์ 1 อย่าง (ใช้สะสมให้ครบ 6 แบบเพื่อชนะเกม)
+        </div>
+    </div>
+
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/progress_masonry.png" alt="Masonry" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>progress_masonry.png)'">
+        </div>
+        <div class="item-content">
+            <strong>การก่อสร้าง (Masonry)</strong><br>
+            การ์ดสีฟ้า (Civilian) ที่คุณสร้างต่อจากนี้ ใช้ทรัพยากรน้อยลง 2 หน่วย
+        </div>
+    </div>
+
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/progress_mathematics.png" alt="Mathematics" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>progress_mathematics.png)'">
+        </div>
+        <div class="item-content">
+            <strong>คณิตศาสตร์ (Mathematics)</strong><br>
+            จบเกมได้ 3 คะแนน ต่อโทเคนความก้าวหน้าทุกอันที่คุณมี (นับรวมอันนี้ด้วย)
+        </div>
+    </div>
+
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/progress_philosophy.png" alt="Philosophy" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>progress_philosophy.png)'">
+        </div>
+        <div class="item-content">
+            <strong>ปรัชญา (Philosophy)</strong><br>
+            มีค่า 7 คะแนนชัยชนะตอนจบเกม
+        </div>
+    </div>
+
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/progress_strategy.png" alt="Strategy" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>progress_strategy.png)'">
+        </div>
+        <div class="item-content">
+            <strong>ยุทธวิธี (Strategy)</strong><br>
+            การ์ดทหาร (สีแดง) ใบใหม่ที่คุณสร้าง จะได้โล่เพิ่ม +1 อัน<br>
+            <div class="note">*ไม่มีผลกับสิ่งมหัศจรรย์ และไม่มีผลย้อนหลังกับการ์ดเก่า</div>
+        </div>
+    </div>
+
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/progress_theology.png" alt="Theology" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>progress_theology.png)'">
+        </div>
+        <div class="item-content">
+            <strong>เทววิทยา (Theology)</strong><br>
+            สิ่งมหัศจรรย์ทุกแห่งที่คุณสร้างต่อจากนี้ จะมีความสามารถ "ได้เล่นอีกรอบ" (Play Again) เพิ่มเข้ามา
+        </div>
+    </div>
+
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/progress_urbanism.png" alt="Urbanism" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>progress_urbanism.png)'">
+        </div>
+        <div class="item-content">
+            <strong>ผังเมือง (Urbanism)</strong><br>
+            รับเงิน 6 เหรียญทันที และทุกครั้งที่คุณสร้างการ์ดฟรีด้วย "สัญลักษณ์โซ่" (Linking) จะได้รับเงิน 4 เหรียญ
+        </div>
+    </div>
+
+    <h2>คำอธิบายสัญลักษณ์บนการ์ด (LIST OF CARDS)</h2>
+    <p>หน้านี้อธิบายความหมายของไอคอนต่างๆ ที่ปรากฏบนการ์ด ยุค 1, 2 และ 3</p>
+
+    <h3>ทรัพยากร (Resources)</h3>
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/symbol_raw_goods.png" alt="Raw Goods Symbols" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>symbol_raw_goods.png)'">
+        </div>
+        <div class="item-content">
+            <strong>วัตถุดิบ (Raw Goods - สีน้ำตาล):</strong> ไม้ (Wood), อิฐ (Clay), หิน (Stone)<br>
+            <strong>สินค้าแปรรูป (Manufactured Goods - สีเทา):</strong> แก้ว (Glass), กระดาษ (Papyrus)<br>
+            <span class="note">การ์ดเหล่านี้จะแสดงผลผลิตตามรูปภาพ (1 หรือ 2 หน่วย) โดยที่คู่แข่งต้องจ่ายเงินเพิ่มให้ธนาคาร 1 เหรียญต่อ 1 หน่วยของทรัพยากรนั้นๆ ที่คุณผลิตได้</span>
+        </div>
+    </div>
+
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/symbol_choice_goods.png" alt="Choice Goods Symbols" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>symbol_choice_goods.png)'">
+        </div>
+        <div class="item-content">
+            <strong>การผลิตแบบเลือกได้ (Choice Production):</strong><br>
+            การ์ดที่แสดง 2-3 ทรัพยากร (เช่น ไม้/หิน/อิฐ หรือ แก้ว/กระดาษ) ให้คุณเลือกผลิตเพียง 1 ชนิดในแต่ละเทิร์น<br>
+            <span class="note">ทรัพยากรจากการ์ดประเภทนี้ <span class="highlight">ไม่นำมาคิดคำนวณ</span> เพื่อเพิ่มราคาซื้อขายของคู่ต่อสู้</span>
+        </div>
+    </div>
+
+    <h3>การทหาร (Military - สีแดง)</h3>
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/symbol_shield.png" alt="Shield Symbol" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>symbol_shield.png)'">
+        </div>
+        <div class="item-content">
+            <strong>โล่ (Shields):</strong> <br>
+            เดินตัวเดินแห่งความขัดแย้ง (Conflict pawn) ไปทางฝั่งคู่ต่อสู้ตามจำนวนโล่ที่ระบุบนการ์ด
+        </div>
+    </div>
+
+    <h3>วิทยาศาสตร์ (Science - สีเขียว)</h3>
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/symbol_science.png" alt="Science Symbols" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>symbol_science.png)'">
+        </div>
+        <div class="item-content">
+            <strong>สัญลักษณ์วิทยาศาสตร์ (Scientific Symbol):</strong> <br>
+            ใช้สำหรับสะสม:
+            <ul>
+                <li><span class="highlight">คู่ที่เหมือนกัน:</span> แลกโทเคนความก้าวหน้า (Progress Token) สีเขียว 1 อัน</li>
+                <li><span class="highlight">ครบ 6 แบบ:</span> ชนะเกมทันที (Scientific Victory)</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3>คะแนนชัยชนะ (Victory Points - สีฟ้าและน้ำเงิน)</h3>
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/symbol_vp.png" alt="VP Symbol" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>symbol_vp.png)'">
+        </div>
+        <div class="item-content">
+            <strong>คะแนน (Victory Points):</strong> <br>
+            ได้รับคะแนนชัยชนะตอนจบเกมตามตัวเลขที่ระบุบนช่อลอเรล (Laurel Wreath)
+        </div>
+    </div>
+
+    <h3>เศรษฐกิจและการค้า (Commerce - สีเหลือง)</h3>
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/symbol_trading.png" alt="Trading Symbol" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>symbol_trading.png)'">
+        </div>
+        <div class="item-content">
+            <strong>การค้า (Trading Rules):</strong> <br>
+            เปลี่ยนกฎการซื้อขายทรัพยากรที่ระบุ: เมื่อคุณขาดทรัพยากรชนิดนั้น คุณสามารถซื้อจากธนาคารได้ในราคาคงที่คือ <span class="highlight">1 เหรียญ</span> (ปกติราคาจะเริ่มต้นที่ 2 + จำนวนที่คู่แข่งผลิต)<br>
+            <span class="note">คุณจ่ายเงินแค่ 1 เหรียญเท่านั้น ต่อทรัพยากร 1 หน่วยที่ขาด คุณไม่ต้องจ่ายค่าปรับ เพิ่ม ที่มาจากจำนวนทรัพยากรที่คู่แข่งผลิต</span>
+        </div>
+    </div>
+
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/symbol_coins.png" alt="Coins and Condition Symbols" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>symbol_coins.png)'">
+        </div>
+        <div class="item-content">
+            <strong>ได้รับเหรียญ (Coins):</strong> <br>
+            ได้รับเงินทันทีตอนสร้างการ์ด ตามเงื่อนไข:
+            <ul>
+                <li><span class="highlight">เลขโดดๆ:</span> ได้รับจำนวนนั้นเลย</li>
+                <li><span class="highlight">ตามจำนวนสิ่งมหัศจรรย์:</span> ได้เงินตามจำนวนสิ่งมหัศจรรย์ที่คุณสร้างแล้ว</li>
+                <li><span class="highlight">ตามจำนวนการ์ดสีต่างๆ:</span> ได้เงินตามจำนวนการ์ดสีนั้นๆ ที่คุณมีในเมือง ณ ตอนที่สร้าง</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3>การก่อสร้างฟรี (Free Construction)</h3>
+    <div class="item-box">
+        <div class="item-img">
+            <img src="./img/symbol_chain.png" alt="Chain Symbol" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>symbol_chain.png)'">
+        </div>
+        <div class="item-content">
+            <strong>การเชื่อมโยง (Link/Chain):</strong> <br>
+            หากคุณมีการ์ดที่มีสัญลักษณ์นี้ ในยุคถัดไปคุณจะสามารถสร้างการ์ดที่มีสัญลักษณ์เดียวกันนี้ได้ <span class="highlight">ฟรี</span> (โดยไม่ต้องจ่ายค่าทรัพยากรหรือเงินค่าก่อสร้าง)
+        </div>
+    </div>
+    
+    <h2>การ์ดกิลด์ (Guild Cards)</h2>
+    <p>การ์ดสีม่วงที่อยู่ในกองการ์ด Age III</p>
+
+    <div class="guild-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/guild_builders.png" alt="Builders Guild" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>guild_builders.png)'">
+            </div>
+            <div class="item-content">
+                <strong>Builders Guild (สมาคมช่างก่อสร้าง)</strong><br>
+                จบเกม: ได้ 2 คะแนน ต่อสิ่งมหัศจรรย์ 1 แห่ง (นับจากเมืองที่มีสิ่งมหัศจรรย์เยอะที่สุด)
+            </div>
+        </div>
+    </div>
+
+    <div class="guild-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/guild_moneylenders.png" alt="Moneylenders Guild" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>guild_moneylenders.png)'">
+            </div>
+            <div class="item-content">
+                <strong>Moneylenders Guild (สมาคมเจ้าหนี้)</strong><br>
+                จบเกม: ได้ 1 คะแนน ต่อเงินทุกๆ 3 เหรียญ (นับจากเมืองที่รวยที่สุด)
+            </div>
+        </div>
+    </div>
+
+    <div class="guild-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/guild_scientists.png" alt="Scientists Guild" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>guild_scientists.png)'">
+            </div>
+            <div class="item-content">
+                <strong>Scientists Guild (สมาคมนักวิทยาศาสตร์)</strong><br>
+                สร้างปุ๊บ: ได้เงิน 1 เหรียญ ต่อการ์ดเขียว 1 ใบ<br>
+                จบเกม: ได้ 1 คะแนน ต่อการ์ดเขียว 1 ใบ<br>
+                <span class="note">(นับจากเมืองที่มีการ์ดเขียวเยอะที่สุด)</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="guild-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/guild_shipowners.png" alt="Shipowners Guild" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>guild_shipowners.png)'">
+            </div>
+            <div class="item-content">
+                <strong>Shipowners Guild (สมาคมเจ้าของเรือ)</strong><br>
+                สร้างปุ๊บ: ได้เงิน 1 เหรียญ ต่อการ์ดน้ำตาล+เทา<br>
+                จบเกม: ได้ 1 คะแนน ต่อการ์ดน้ำตาล+เทา<br>
+                <span class="note">(นับจากเมืองที่มีเยอะที่สุด เลือกนับฝ่ายเดียว)</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="guild-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/guild_traders.png" alt="Traders Guild" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>guild_traders.png)'">
+            </div>
+            <div class="item-content">
+                <strong>Traders Guild (สมาคมพ่อค้า)</strong><br>
+                สร้างปุ๊บ: ได้เงิน 1 เหรียญ ต่อการ์ดเหลือง 1 ใบ<br>
+                จบเกม: ได้ 1 คะแนน ต่อการ์ดเหลือง 1 ใบ<br>
+                <span class="note">(นับจากเมืองที่มีการ์ดเหลืองเยอะที่สุด)</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="guild-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/guild_magistrates.png" alt="Magistrates Guild" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>guild_magistrates.png)'">
+            </div>
+            <div class="item-content">
+                <strong>Magistrates Guild (สมาคมผู้พิพากษา)</strong><br>
+                สร้างปุ๊บ: ได้เงิน 1 เหรียญ ต่อการ์ดฟ้า 1 ใบ<br>
+                จบเกม: ได้ 1 คะแนน ต่อการ์ดฟ้า 1 ใบ<br>
+                <span class="note">(นับจากเมืองที่มีการ์ดฟ้าเยอะที่สุด)</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="guild-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/guild_tacticians.png" alt="Tacticians Guild" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>guild_tacticians.png)'">
+            </div>
+            <div class="item-content">
+                <strong>Tacticians Guild (สมาคมนักกลยุทธ์)</strong><br>
+                สร้างปุ๊บ: ได้เงิน 1 เหรียญ ต่อการ์ดแดง 1 ใบ<br>
+                จบเกม: ได้ 1 คะแนน ต่อการ์ดแดง 1 ใบ<br>
+                <span class="note">(นับจากเมืองที่มีการ์ดแดงเยอะที่สุด)</span>
+            </div>
+        </div>
+    </div>
+
+
+    <h2>สิ่งมหัศจรรย์ (Wonders)</h2>
+    <p>สร้างได้เพียง 7 แห่งต่อเกม</p>
+
+    <div class="wonder-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/wonder_appian_way.png" alt="The Appian Way" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>wonder_appian_way.png)'">
+            </div>
+            <div class="item-content">
+                <strong>The Appian Way</strong><br>
+                คุณได้เงิน 3 เหรียญ / คู่แข่งเสียเงิน 3 เหรียญ / <strong>ได้เล่นอีกรอบทันที</strong> / มีค่า 3 คะแนน
+            </div>
+        </div>
+    </div>
+
+    <div class="wonder-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/wonder_circus_maximus.png" alt="Circus Maximus" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>wonder_circus_maximus.png)'">
+            </div>
+            <div class="item-content">
+                <strong>Circus Maximus</strong><br>
+                ทำลายการ์ดสีเทา (สินค้า) ของคู่แข่ง 1 ใบ / ได้ 1 โล่ / มีค่า 3 คะแนน
+            </div>
+        </div>
+    </div>
+
+    <div class="wonder-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/wonder_colossus.png" alt="The Colossus" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>wonder_colossus.png)'">
+            </div>
+            <div class="item-content">
+                <strong>The Colossus</strong><br>
+                ได้ 2 โล่ / มีค่า 3 คะแนน
+            </div>
+        </div>
+    </div>
+
+    <div class="wonder-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/wonder_great_library.png" alt="The Great Library" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>wonder_great_library.png)'">
+            </div>
+            <div class="item-content">
+                <strong>The Great Library</strong><br>
+                สุ่มหยิบโทเคนความก้าวหน้า 3 อันที่ไม่ได้ใช้ เลือกรับฟรี 1 อัน / มีค่า 4 คะแนน
+            </div>
+        </div>
+    </div>
+
+    <div class="wonder-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/wonder_great_lighthouse.png" alt="The Great Lighthouse" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>wonder_great_lighthouse.png)'">
+            </div>
+            <div class="item-content">
+                <strong>The Great Lighthouse</strong><br>
+                ผลิต 1 ทรัพยากร (ไม้/อิฐ/หิน) ทุกเทิร์น / มีค่า 4 คะแนน
+            </div>
+        </div>
+    </div>
+
+    <div class="wonder-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/wonder_hanging_gardens.png" alt="The Hanging Gardens" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>wonder_hanging_gardens.png)'">
+            </div>
+            <div class="item-content">
+                <strong>The Hanging Gardens</strong><br>
+                รับเงิน 6 เหรียญ / <strong>ได้เล่นอีกรอบทันที</strong> / มีค่า 3 คะแนน
+            </div>
+        </div>
+    </div>
+
+    <div class="wonder-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/wonder_mausoleum.png" alt="The Mausoleum" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>wonder_mausoleum.png)'">
+            </div>
+            <div class="item-content">
+                <strong>The Mausoleum</strong><br>
+                เลือกหยิบการ์ดจากกองทิ้งมาสร้างฟรี 1 ใบ / มีค่า 2 คะแนน
+            </div>
+        </div>
+    </div>
+    
+    <div class="wonder-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/wonder_piraeus.png" alt="Piraeus" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>wonder_piraeus.png)'">
+            </div>
+            <div class="item-content">
+                <strong>Piraeus</strong><br>
+                ผลิต 1 ทรัพยากร (แก้ว/กระดาษ) ทุกเทิร์น / <strong>ได้เล่นอีกรอบทันที</strong> / มีค่า 2 คะแนน
+            </div>
+        </div>
+    </div>
+
+    <div class="wonder-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/wonder_pyramids.png" alt="The Pyramids" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>wonder_pyramids.png)'">
+            </div>
+            <div class="item-content">
+                <strong>The Pyramids</strong><br>
+                มีค่า 9 คะแนน
+            </div>
+        </div>
+    </div>
+
+    <div class="wonder-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/wonder_sphinx.png" alt="The Sphinx" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>wonder_sphinx.png)'">
+            </div>
+            <div class="item-content">
+                <strong>The Sphinx</strong><br>
+                <strong>ได้เล่นอีกรอบทันที</strong> / มีค่า 6 คะแนน
+            </div>
+        </div>
+    </div>
+
+    <div class="wonder-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/wonder_statue_of_zeus.png" alt="The Statue of Zeus" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>wonder_statue_of_zeus.png)'">
+            </div>
+            <div class="item-content">
+                <strong>The Statue of Zeus</strong><br>
+                ทำลายการ์ดสีน้ำตาล (วัตถุดิบ) ของคู่แข่ง 1 ใบ / ได้ 1 โล่ / มีค่า 3 คะแนน
+            </div>
+        </div>
+    </div>
+
+    <div class="wonder-card">
+        <div class="item-box" style="border:none;">
+            <div class="item-img">
+                <img src="./img/wonder_temple_of_artemis.png" alt="The Temple of Artemis" onerror="this.style.display='none';this.parentNode.innerHTML='(ชื่อไฟล์รูป:<br>wonder_temple_of_artemis.png)'">
+            </div>
+            <div class="item-content">
+                <strong>The Temple of Artemis</strong><br>
+                รับเงิน 12 เหรียญ / <strong>ได้เล่นอีกรอบทันที</strong>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
